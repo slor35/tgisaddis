@@ -34,6 +34,7 @@ const pinCount = document.getElementById("pin-count");
 
 let currentPage = "discover";
 let pins = 0;
+let osmMap;
 
 function setPage(page) {
   currentPage = page;
@@ -51,6 +52,10 @@ function setPage(page) {
   stageSubtitle.textContent = meta.subtitle;
   nextAction.innerHTML = `${meta.action} <span>→</span>`;
   stageColor.className = meta.color;
+
+  if (page === "analyze") {
+    requestAnimationFrame(initOsmMap);
+  }
 }
 
 function setTab(tabButton) {
@@ -98,5 +103,47 @@ nextAction.addEventListener("click", () => {
   if (next === currentPage) return;
   setPage(next);
 });
+
+function initOsmMap() {
+  const mapElement = document.getElementById("osm-map");
+  if (!mapElement || typeof L === "undefined") return;
+
+  if (!osmMap) {
+    osmMap = L.map(mapElement, {
+      attributionControl: true,
+      boxZoom: false,
+      doubleClickZoom: false,
+      dragging: true,
+      keyboard: false,
+      scrollWheelZoom: false,
+      tap: false,
+      zoomControl: false,
+    }).setView([-1.2921, 36.8219], 12);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(osmMap);
+
+    L.polyline(
+      [
+        [-1.282, 36.807],
+        [-1.287, 36.823],
+        [-1.292, 36.842],
+        [-1.292, 36.858],
+        [-1.299, 36.879],
+        [-1.306, 36.895],
+      ],
+      {
+        color: "#ee7442",
+        dashArray: "9 8",
+        opacity: 0.85,
+        weight: 4,
+      }
+    ).addTo(osmMap);
+  }
+
+  osmMap.invalidateSize();
+}
 
 setPage("discover");

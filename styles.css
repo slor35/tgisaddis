@@ -764,22 +764,37 @@ button {
   position: relative;
   height: 100%;
   overflow: hidden;
-  background:
-    linear-gradient(35deg, transparent 47%, rgba(140, 151, 162, 0.35) 48%, transparent 50%) 0 0 / 120px 90px,
-    linear-gradient(-25deg, transparent 47%, rgba(140, 151, 162, 0.28) 48%, transparent 50%) 0 0 / 150px 120px,
-    radial-gradient(circle at 58% 54%, rgba(183, 200, 196, 0.4), transparent 17%),
-    #eef2ef;
+  background: #eef2ef;
 }
 
-.map-canvas::before {
+.osm-underlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.osm-underlay .leaflet-tile-pane {
+  filter: saturate(0.55) contrast(0.94) brightness(1.05);
+}
+
+.osm-underlay .leaflet-control-zoom {
+  display: none;
+}
+
+.osm-underlay .leaflet-control-attribution {
+  border-radius: 999px 0 0 0;
+  background: rgba(255, 255, 255, 0.88);
+  color: #4f5864;
+  font-size: 11px;
+}
+
+.map-canvas::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.55) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(255,255,255,0.55) 2px, transparent 2px);
-  background-size: 82px 82px;
-  opacity: 0.65;
+  z-index: 1;
+  background: rgba(245, 247, 248, 0.28);
+  pointer-events: none;
 }
 
 .map-label {

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TGIS.AI | Scenario Model</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -157,6 +158,7 @@
         <div class="tab-panel is-active" data-panel="city">
           <section class="map-frame">
             <div class="map-canvas" aria-label="Simulated Nairobi accessibility map">
+              <div id="osm-map" class="osm-underlay" aria-hidden="true"></div>
               <div class="map-label ruaka">Ruaka</div>
               <div class="map-label westlands">Westlands</div>
               <div class="map-label cbd">CBD</div>
@@ -245,6 +247,7 @@
       </section>
     </main>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
