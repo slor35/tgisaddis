@@ -1,18 +1,9 @@
-# TGIS Addis Concept Clone
+# TGIS Addis Scenario Model
 
-A responsive, lookalike static concept-detail page inspired by the TGIS demo visual language.
+A static, responsive simulation of the TGIS scenario workflow for Nairobi:
 
-## Open locally
+- Discover: agent activity plus dataset inventory and gaps
+- Analyze: city accessibility map, corridor scorecard, and investment comparison
+- Synthesize: findings, tensions, and open questions board
 
-Open `index.html` in a browser, or serve the folder with any static server.
-
-## Deploy
-
-This repo is GitHub Pages friendly because it is plain static HTML, CSS, and JavaScript.
-
-In GitHub:
-
-1. Open the repository settings.
-2. Go to Pages.
-3. Select the `main` branch and root folder.
-4. Save.
+Open `index.html` directly or serve the folder with any static server. The app is plain HTML, CSS, and JavaScript, so it is ready for GitHub Pages.

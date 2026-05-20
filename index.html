@@ -3,434 +3,246 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TGIS.AI | Detailed Concept</title>
+    <title>TGIS.AI | Scenario Model</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <aside class="sidebar" aria-label="TGIS concept navigation">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
+    <aside class="sidebar" aria-label="Scenario controls">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         <strong>TGIS·AI</strong>
+        <button class="help-pill" type="button"><i></i>How does this work?</button>
       </div>
 
-      <a class="work-link" href="#overview">How does this work?</a>
+      <div class="sponsor-row">
+        <span>Brought to you by</span>
+        <b>RIDE</b>
+        <b>FRONTIER<br>TECH HUB</b>
+      </div>
 
       <section class="question-card">
-        <p class="eyebrow">Concept</p>
-        <h1>Detailed compound AI system</h1>
-        <p>TGIS as seven cooperating roles, connector machinery, external surfaces, fusion, reconciliation, and presentation.</p>
+        <div class="card-label">
+          <span>Question</span>
+          <button type="button" aria-label="Edit question">✎</button>
+        </div>
+        <h1>Where should Nairobi build a dedicated bus corridor (BRT) to close the access gap between Eastlands and the city centre?</h1>
+        <p>Nairobi, Kenya · urban passenger transport</p>
       </section>
 
-      <nav class="steps" aria-label="Page sections">
-        <a class="step active" href="#overview">
+      <nav class="step-nav" aria-label="Scenario stages">
+        <button class="step is-active" data-page="discover" type="button">
           <span>1</span>
-          <b>Overview</b>
-          <small>Roles, surfaces, outputs</small>
-        </a>
-        <a class="step" href="#orchestrator">
+          <b>Discover</b>
+          <small>Sources, coverage, gaps</small>
+        </button>
+        <button class="step" data-page="analyze" type="button">
           <span>2</span>
-          <b>Orchestrator</b>
-          <small>Workflows and traces</small>
-        </a>
-        <a class="step" href="#connectors">
+          <b>Analyze</b>
+          <small>Maps, scorecards, options</small>
+        </button>
+        <button class="step" data-page="synthesize" type="button">
           <span>3</span>
-          <b>Connectors</b>
-          <small>Discovery, comprehension, call</small>
-        </a>
-        <a class="step" href="#experts">
-          <span>4</span>
-          <b>Experts</b>
-          <small>Structured, geo, RAG</small>
-        </a>
-        <a class="step" href="#fusion">
-          <span>5</span>
-          <b>Fusion</b>
-          <small>Alignment and joins</small>
-        </a>
-        <a class="step" href="#reconciliation">
-          <span>6</span>
-          <b>Reconciliation</b>
-          <small>Surface disagreement</small>
-        </a>
-        <a class="step" href="#presenter">
-          <span>7</span>
-          <b>Presenter</b>
-          <small>Maps, text, logs</small>
-        </a>
+          <b>Synthesize</b>
+          <small>Findings, tensions, open questions</small>
+        </button>
       </nav>
 
-      <section class="side-panel">
-        <div class="side-row">
-          <b>Sources</b>
-          <span>22 indexed</span>
+      <section class="source-panel">
+        <div class="panel-heading">
+          <span>▤ Sources</span>
+          <b>16</b>
         </div>
-        <p>Statistical APIs, geospatial services, document stores, and remote compute runtimes.</p>
+        <ul class="source-list">
+          <li><span>DigitalMatatus (DT4A)<small>2 datasets</small></span><i class="confidence partial"></i></li>
+          <li><span>OpenStreetMap<small>2 datasets</small></span><i class="confidence high"></i></li>
+          <li><span>WorldPop · University of Southampton</span><i class="confidence high"></i></li>
+          <li><span>Kenya National Transport & Safety Au...</span><i class="confidence partial"></i></li>
+          <li><span>World Bank · Climate Change Knowle...<small>2 datasets</small></span><i class="confidence high"></i></li>
+          <li><span>African Development Bank · World Ba...</span><i class="confidence partial"></i></li>
+          <li><span>Kenya Bureau of Statistics (KNBS)<small>2 datasets</small></span><i class="confidence high"></i></li>
+          <li><span>Kenya Ministry of Health</span><i class="confidence high"></i></li>
+        </ul>
+      </section>
+
+      <section class="pinned-panel">
+        <div class="panel-heading">
+          <span>⚑ Pinned</span>
+          <b id="pin-count">0</b>
+        </div>
+        <p>Pin insights from the Synthesize board to collect them here.</p>
       </section>
     </aside>
 
-    <main>
+    <main class="app-shell">
       <header class="topbar">
-        <div>
-          <p class="eyebrow">Detailed concept</p>
-          <h2>How the compound system works</h2>
-          <p>What each role does, how they cooperate, and what the system commits to.</p>
+        <div class="stage-indicator">
+          <i id="stage-color"></i>
+          <div>
+            <p id="stage-name">Discover</p>
+            <h2 id="stage-subtitle">Sources, coverage, gaps</h2>
+          </div>
         </div>
-        <a class="primary-action" href="#overview">Explore concept <span aria-hidden="true">→</span></a>
+        <button class="primary-action" id="next-action" type="button">Proceed to Analysis <span>→</span></button>
       </header>
 
-      <article class="content">
-        <section class="hero section-block" id="overview">
-          <div class="hero-copy">
-            <p class="section-kicker">TGIS in context</p>
-            <h2>The compound system at a glance</h2>
-            <p>
-              TGIS is a compound AI system built around seven cooperating roles.
-              The orchestrator receives a question, domain experts reach heterogeneous
-              sources, composition experts align and reconcile evidence, and the
-              presenter assembles a traceable answer.
-            </p>
-            <div class="commitments">
-              <span>Provenance by default</span>
-              <span>Surface both</span>
-              <span>Trace as output</span>
+      <section class="page page-discover is-active" data-page="discover">
+        <div class="tabs" role="tablist" aria-label="Discover tabs">
+          <button class="tab" data-tab="activity" type="button">Agent activity</button>
+          <button class="tab is-active" data-tab="inventory" type="button">Inventory & gaps</button>
+        </div>
+
+        <div class="tab-panel" data-panel="activity">
+          <div class="section-title">
+            <h3>Agent activity</h3>
+            <button class="secondary-button" type="button">↻ Re-run scan</button>
+          </div>
+          <article class="activity-card">
+            <div class="activity-head">
+              <span>⌘ dimensions searched <b>9 / 9</b></span>
+              <em>Scan complete</em>
+              <strong>RUN #1</strong>
             </div>
-          </div>
+            <p class="prompt-line">> “Where should Nairobi build a dedicated bus corridor (BRT) to close the access gap between Eastlands and the city centre?”</p>
+            <div class="activity-row"><time>1s</time><span>Searching for transit route, schedule and performance data...</span><p><b>Minibus transit schedule data (GTFS)</b><b>DigitalMatatus 2024 GPS traces</b><b>ITDP benchmarks</b></p></div>
+            <div class="activity-row"><time>3s</time><span>Searching for road network, stops and traffic volume data...</span><p><b>OSM roads + stops</b><b>OSM buildings footprint</b><b>KeNHA traffic counts</b></p></div>
+            <div class="activity-row"><time>5s</time><span>Searching for population, density and equity data...</span><p><b>WorldPop 1 km grid</b><b>Kenya Census 2019</b><b>GHSL built-up surface</b><b>Equity overlay</b></p></div>
+            <div class="activity-row"><time>7s</time><span>Searching for road crash and safety records...</span><p><b>Road safety authority crash records</b></p></div>
+            <div class="activity-row"><time>9s</time><span>Searching for flood risk and climate exposure layers...</span><p><b>CCKP flood and heat layers</b><b>Flood scenarios, eastern corridor</b></p></div>
+            <div class="activity-row"><time>11s</time><span>Searching for urban policy reports and investment benchmarks...</span><p><b>African Development Bank project reports</b><b>Africa Infrastructure Diagnostic</b></p></div>
+            <div class="activity-row"><time>13s</time><span>Searching for health facility locations and service access data...</span><p><b>Kenya Ministry of Health facility registry</b></p></div>
+          </article>
+        </div>
 
-          <figure class="system-map" aria-label="TGIS system diagram">
-            <div class="node user">Question</div>
-            <div class="node orchestrator">Orchestrator</div>
-            <div class="node structured">Structured<br>expert</div>
-            <div class="node geo">Geospatial<br>expert</div>
-            <div class="node unstructured">Knowledge<br>expert</div>
-            <div class="node fusion">Fusion</div>
-            <div class="node reconcile">Reconciliation</div>
-            <div class="node presenter">Presenter</div>
-            <div class="surface sources">Data sources</div>
-            <div class="surface compute">Remote compute</div>
-          </figure>
-        </section>
-
-        <section class="section-block">
-          <div class="caption-row">
-            <span>Fig 1</span>
-            <p>
-              An orchestrator triggers structured, geospatial, and unstructured experts;
-              fusion combines aligned evidence; reconciliation surfaces material
-              disagreement; the presenter returns text, tables, maps, figures, and logs.
-            </p>
-          </div>
-
-          <div class="role-grid">
-            <article>
-              <b>User surface</b>
-              <p>Orchestrator receives the question. Presenter composes the answer. Reasoning connects the two.</p>
-            </article>
-            <article>
-              <b>Domain experts</b>
-              <p>Structured-data, geospatial, and unstructured-knowledge experts reach outside the system.</p>
-            </article>
-            <article>
-              <b>Composition experts</b>
-              <p>Fusion and reconciliation prepare expert outputs into a coherent, auditable answer.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section-block" id="orchestrator">
-          <div class="section-heading">
-            <p class="section-kicker">Role 1</p>
-            <h2>The orchestrator: picking a workflow and running it</h2>
-            <p>
-              The orchestrator receives natural language and runs a workflow:
-              expert calls, pre-checks, compute steps, fusion, reconciliation,
-              and presentation operations.
-            </p>
-          </div>
-
-          <div class="split">
-            <article class="mode-card">
-              <span class="badge">Prepared workflow</span>
-              <h3>Recognised question shapes</h3>
-              <p>
-                Direct retrieval, multi-source fusion, reconciliation workflows,
-                ecosystem-prechecked retrieval, and prescriptive modelling.
-                These workflows are sequences of building blocks with transport
-                specifics bound at runtime.
-              </p>
-            </article>
-            <article class="mode-card">
-              <span class="badge alt">Dynamic composition</span>
-              <h3>Unfamiliar question shapes</h3>
-              <p>
-                The orchestrator composes retrieval, pre-checks, remote compute,
-                fusion, reconciliation, and RAG at runtime. Workflows that prove
-                useful graduate into the prepared library.
-              </p>
-            </article>
-          </div>
-
-          <div class="trace-card">
-            <div class="trace-header">
-              <span>Prepared workflow trace</span>
-              <b>RUN #1</b>
-            </div>
-            <p class="quote">“Which transport corridors in Sub-Saharan Africa are most vulnerable to climate disruption relative to their trade importance?”</p>
-            <ol class="trace">
-              <li><span>Pass 1</span><b>Discovery</b><p>Check registry: OPSIS, PortWatch, and World Bank are required.</p></li>
-              <li><span>Pass 2</span><b>Reference</b><p>Resolve Sub-Saharan Africa to countries and bounding box.</p></li>
-              <li><span>Pass 3</span><b>Parallel expert queries</b><p>Dispatch geospatial and structured-data experts to retrieve corridor risk, port trade, and country trade indicators.</p></li>
-              <li><span>Pass 4</span><b>Fusion</b><p>Join corridor risk with trade importance through country codes and spatial references.</p></li>
-              <li><span>Pass 5</span><b>Reconciliation</b><p>Check whether trade figures conflict beyond tolerance.</p></li>
-              <li><span>Pass 6</span><b>Synthesis</b><p>Rank corridors by vulnerability multiplied by trade impact.</p></li>
-              <li><span>Pass 7</span><b>Presentation</b><p>Generate a map with top corridors colour-coded by combined score.</p></li>
-            </ol>
-          </div>
-        </section>
-
-        <section class="section-block" id="connectors">
-          <div class="section-heading">
-            <p class="section-kicker">Shared machinery</p>
-            <h2>How experts reach external surfaces</h2>
-            <p>
-              Every expert reaches external surfaces through connectors. A connector
-              is agent-facing: discoverability, comprehension, and call packaged
-              together for an LLM-powered expert rather than a human developer.
-            </p>
-          </div>
-
-          <div class="connector-grid">
-            <article>
-              <span class="mini-icon">01</span>
-              <h3>Discovery</h3>
-              <p>Registry entries describe datasets, geographies, freshness, formats, access methods, and combinability.</p>
-            </article>
-            <article>
-              <span class="mini-icon">02</span>
-              <h3>Comprehension</h3>
-              <p>Tool descriptions, typed parameters, semantic hints, examples, units, coordinate systems, and response shape.</p>
-            </article>
-            <article>
-              <span class="mini-icon">03</span>
-              <h3>Call</h3>
-              <p>The expert invokes a connector and receives bounded evidence or a compute result through a uniform interaction shape.</p>
-            </article>
-          </div>
-
-          <div class="code-panel">
-            <div class="panel-title">Example discovery registry entry</div>
-            <pre><code>- id: opsis-global-infrastructure
-  name: "OPSIS Global Infrastructure Resilience"
-  provider: "University of Oxford"
-  capabilities:
-    - "Infrastructure network topology for any country"
-    - "Climate hazard exposure for transport corridors"
-  geographic_coverage: "Global"
-  access_method: "rest_api"
-  combinable_with:
-    - portwatch
-    - world-bank-indicators</code></pre>
-          </div>
-
-          <div class="two-column">
-            <article class="comparison">
-              <h3>Skills</h3>
-              <p>A skill is a file the expert reads. It frames when to use a surface, what questions it is good for, and how to reason with the source.</p>
-              <ul>
-                <li>Discovery in the header</li>
-                <li>Comprehension in prose and examples</li>
-                <li>Call instructions for APIs or MCP tools</li>
-              </ul>
-            </article>
-            <article class="comparison">
-              <h3>MCP servers</h3>
-              <p>An MCP server is live machinery the expert talks to. Its manifests and schemas expose typed tools; invocations do the work.</p>
-              <ul>
-                <li>Tool manifest for discovery</li>
-                <li>Tool schemas for comprehension</li>
-                <li>Tool calls for retrieval or compute</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="spectrum">
-            <div class="spectrum-head">
-              <h3>Connector spectrum</h3>
-              <p>Packaging and reachability vary independently, but heavier surfaces usually need more MCP involvement.</p>
-            </div>
-            <div class="spectrum-grid">
-              <span></span><b>Skill-only</b><b>Skill + MCP</b><b>MCP-dominant</b>
-              <b>Directly callable</b><p>World Bank REST</p><p>OPSIS + guidance</p><p></p>
-              <b>Callable with guidance</b><p>OGC API Features</p><p>Transitland GraphQL</p><p></p>
-              <b>Needs translation</b><p></p><p>PortWatch ArcGIS</p><p>OECD SDMX</p>
-              <b>Needs building</b><p></p><p>African Transport DB</p><p>Climate-risk compute layer</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-block" id="experts">
-          <div class="section-heading">
-            <p class="section-kicker">Roles 2-4</p>
-            <h2>The three domain experts</h2>
-            <p>Structured data arrives as rows, geospatial data as geometries and pixels, and unstructured knowledge as passages.</p>
-          </div>
-
-          <div class="expert-list">
-            <article>
-              <div>
-                <span class="badge">Structured data</span>
-                <h3>Country indicators, time series, statistical tables</h3>
+        <div class="tab-panel is-active" data-panel="inventory">
+          <div class="discover-layout">
+            <article class="inventory-table">
+              <div class="table-top">
+                <h3>Dataset inventory <span>22 rows</span></h3>
+                <p>Click a header to sort. Confidence sorts by rubric, not alphabetically.</p>
               </div>
-              <p>
-                This expert handles APIs such as World Bank, OECD/SDMX, IATI,
-                and regional statistics portals. It filters by dimensions like
-                country, year, and indicator code, returning clean rows with
-                semantics carried by codelists or lightweight annotations.
-              </p>
-            </article>
-            <article>
-              <div>
-                <span class="badge green">Geospatial</span>
-                <h3>Vector features, rasters, imagery, remote compute</h3>
+              <div class="data-table">
+                <div class="table-head"><span>Dataset ↕</span><span>Provider ↕</span><span>Category ↕</span><span>Confidence ↓</span><span>Last verified ↕</span></div>
+                <div class="table-row"><strong>OSM roads + stops<small>Roads + 847 named transit stops. Synced weekly via Geofabrik extract.</small></strong><span>OpenStreetMap</span><em>Roads</em><i class="confidence high">HIGH</i><code>2026-05-01 · weekly</code></div>
+                <div class="table-row"><strong>WorldPop 1 km grid<small>Constrained population estimates, 1 km grid, 2023 release with 2024 projection layer.</small></strong><span>WorldPop · University of Southampton</span><em>Population</em><i class="confidence high">HIGH</i><code>2026-03-10 · annual</code></div>
+                <div class="table-row"><strong>World Bank climate portal — flood and heat layers (CCKP)<small>Historical flood return-period rasters + 2050 emissions scenario projections.</small></strong><span>World Bank · CCKP</span><em>Climate</em><i class="confidence high">HIGH</i><code>2026-01-22 · biannual</code></div>
+                <div class="table-row"><strong>Kenya Bureau of Statistics — Household Budget Survey<small>2022 household transport spend by income quintile.</small></strong><span>Kenya Bureau of Statistics</span><em>Economy</em><i class="confidence high">HIGH</i><code>2026-02-05 · 5-year cycle</code></div>
+                <div class="table-row"><strong>Kenya Ministry of Health facility registry<small>Geocoded Level 2-6 facilities, last update Q1 2026.</small></strong><span>Kenya Ministry of Health</span><em>Projects</em><i class="confidence high">HIGH</i><code>2026-04-11 · quarterly</code></div>
+                <div class="table-row"><strong>Proposed bus corridor alignment v3.2<small>Working alignment Eastlands → city centre, 18.3 km, 27 proposed stations.</small></strong><span>Nairobi transport authority</span><em>Transit</em><i class="confidence high">HIGH</i><code>2026-04-30</code></div>
+                <div class="table-row"><strong>Nairobi transport authority commuter survey 2024<small>1,800 respondents along Jogoo / Outer Ring corridors.</small></strong><span>Nairobi transport authority</span><em>Transit</em><i class="confidence high">HIGH</i><code>2025-09-18</code></div>
+                <div class="table-row"><strong>GHSL built-up surface<small>100 m built-up surface, 1975-2020 epochs.</small></strong><span>EC JRC · Global Human Settlement</span><em>Population</em><i class="confidence high">HIGH</i><code>2026-01-08</code></div>
               </div>
-              <p>
-                The geospatial expert works with bounding boxes, point-radius
-                queries, region lookup, corridor queries, and intersections.
-                Connectors absorb CRS, WKT, ArcGIS encoding, tile addressing,
-                Zarr chunking, and model dispatch complexity.
-              </p>
             </article>
-            <article>
-              <div>
-                <span class="badge amber">Unstructured knowledge</span>
-                <h3>Policy documents, research outputs, project evaluations</h3>
-              </div>
-              <p>
-                This expert retrieves passages through RAG from indexed
-                documents such as HVT outputs, NDC submissions, World Bank
-                project records, transport studies, and policy papers. Every
-                claim points back to source material.
-              </p>
-            </article>
-          </div>
 
-          <div class="query-table">
-            <div class="table-row head">
-              <span>Pattern</span><span>Description</span><span>Example</span>
+            <aside class="gap-stack">
+              <article class="gap-card strong"><h4>Strong <span>4 items</span></h4><ul><li>Minibus schedule data (GTFS) · DigitalMatatus 2024</li><li>OSM roads + stops</li><li>WorldPop 1 km</li><li>World Bank climate data (CCKP)</li></ul></article>
+              <article class="gap-card partial"><h4>Partial <span>3 items</span></h4><ul><li>Road safety records: national resolution only</li><li>GTFS data is 14 months stale</li><li>Reports have no harmonised cost data</li></ul></article>
+              <article class="gap-card missing"><h4>Missing <span>4 items</span></h4><ul><li>Actual travel behaviour data</li><li>Jurisdictional dataset between agencies</li><li>2050 flood model for eastern corridor</li><li>Origin-destination demand survey</li></ul></article>
+              <article class="agent-callout">
+                <span>Agent →</span>
+                <p>Enough for accessibility and corridor analysis. Missing travel demand data limits demand forecasting.</p>
+                <button data-page-jump="analyze" type="button">Yes, run accessibility <span>›</span></button>
+              </article>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page page-analyze" data-page="analyze">
+        <div class="tabs" role="tablist" aria-label="Analyze tabs">
+          <button class="tab is-active" data-tab="city" type="button">City accessibility</button>
+          <button class="tab" data-tab="corridor" type="button">Corridor scorecard</button>
+          <button class="tab" data-tab="investment" type="button">Investment comparison</button>
+        </div>
+
+        <div class="tab-panel is-active" data-panel="city">
+          <section class="map-frame">
+            <div class="map-canvas" aria-label="Simulated Nairobi accessibility map">
+              <div class="map-label ruaka">Ruaka</div>
+              <div class="map-label westlands">Westlands</div>
+              <div class="map-label cbd">CBD</div>
+              <div class="map-label mathare">Mathare</div>
+              <div class="map-label eastlands">Eastlands</div>
+              <div class="map-label kibera">Kibera</div>
+              <div class="map-label embakasi">Embakasi</div>
+              <div class="iso iso-red"></div>
+              <div class="iso iso-orange"></div>
+              <div class="hexes hex-west"></div>
+              <div class="hexes hex-east"></div>
+              <div class="hexes hex-south"></div>
+              <svg class="route-line" viewBox="0 0 1000 520" aria-hidden="true">
+                <polyline points="410,260 475,270 530,286 590,282 650,303 705,318" />
+              </svg>
+              <aside class="map-layers">
+                <h4>▧ Map layers</h4>
+                <div class="layer active"><b>Isochrone</b><span>transit reach from CBD</span></div>
+                <p><i class="dot green"></i>≤ 15 min by transit</p>
+                <p><i class="dot amber"></i>≤ 30 min by transit</p>
+                <p><i class="dot red"></i>≤ 45 min by transit</p>
+                <div class="layer active"><b>Equity</b><span>household income quintile</span></div>
+                <p><i class="dot red"></i>Q1 — lowest income</p>
+                <p><i class="dot blue"></i>Q5 — highest income</p>
+                <p class="route-key">BRT corridor · 13.3 km</p>
+              </aside>
+              <aside class="metric-card">
+                <p>Urban access <span>Sustainable Cities · 11.2</span></p>
+                <div><b class="good">64%</b><span>reach health &lt; 30 min</span><i style="--w:64%"></i></div>
+                <div><b class="warn">41%</b><span>reach formal job</span><i style="--w:41%"></i></div>
+                <div><b class="bad">340k</b><span>can't reach health</span><i style="--w:86%"></i></div>
+                <section><b>2.1× worse</b><span>Bottom income quintile scores 2.1× worse</span><i style="--w:72%"></i></section>
+              </aside>
+              <p class="map-note">Kibera and Eastlands fall mostly outside the 30-min isochrone — lowest-income areas bear the highest access cost.</p>
             </div>
-            <div class="table-row"><span>Bounding box</span><span>Features or pixels within a rectangle</span><span>Road network in this map extent</span></div>
-            <div class="table-row"><span>Point + radius</span><span>Features within distance of a point</span><span>Ports within 100 km of Dar es Salaam</span></div>
-            <div class="table-row"><span>Region lookup</span><span>Features within an administrative boundary</span><span>Infrastructure in Kenya</span></div>
-            <div class="table-row"><span>Corridor query</span><span>Features along a route or line</span><span>Climate risk along Mombasa-Nairobi</span></div>
-            <div class="table-row"><span>Intersection</span><span>Features overlapping another geometry</span><span>Roads crossing flood zones</span></div>
-          </div>
-        </section>
+          </section>
+        </div>
 
-        <section class="section-block" id="fusion">
-          <div class="section-heading">
-            <p class="section-kicker">Role 5</p>
-            <h2>The fusion expert: aligning multi-modalities</h2>
-            <p>
-              Fusion is mechanical alignment: making expert outputs combinable
-              without changing what they mean.
-            </p>
-          </div>
+        <div class="tab-panel" data-panel="corridor">
+          <section class="score-grid">
+            <article class="score-card"><h3>Corridor access lift</h3><b>+28%</b><p>Residents reaching formal jobs within 30 minutes.</p></article>
+            <article class="score-card"><h3>Demand confidence</h3><b class="warn">Medium</b><p>GTFS and survey evidence agree, but travel behaviour is missing.</p></article>
+            <article class="score-card"><h3>Safety interaction</h3><b class="bad">Hotspot</b><p>Crash clusters occur near lane terminations and transfer points.</p></article>
+            <article class="score-card"><h3>Climate exposure</h3><b class="warn">Partial</b><p>Flood modelling is incomplete for the eastern corridor.</p></article>
+          </section>
+        </div>
 
-          <div class="fusion-board">
-            <article><b>Unit normalisation</b><p>Kilometres versus metres, currency conversions, GeoJSON versus GeoPackage.</p></article>
-            <article><b>Geographic alignment</b><p>ISO codes, bounding boxes, polygons, UN/LOCODEs, S2 cells, and spatial joins.</p></article>
-            <article><b>Temporal alignment</b><p>Annual, quarterly, monthly, daily, fiscal-year, reporting-window, and publication lag.</p></article>
-            <article><b>Type-joining</b><p>Country indicators attached to polygons, policy commitments linked to spending, findings attached to outcomes.</p></article>
-          </div>
+        <div class="tab-panel" data-panel="investment">
+          <section class="investment-board">
+            <article><h3>Nairobi BRT option</h3><b>$220-310M</b><p>38% above comparable bus corridor median.</p><i style="--w:78%"></i></article>
+            <article><h3>Peer median</h3><b>$160-225M</b><p>Reference range from African corridor benchmarks.</p><i style="--w:54%"></i></article>
+            <article><h3>Risk-adjusted gap</h3><b>$48M</b><p>Expected additional cost from drainage, safety, and right-of-way complexity.</p><i style="--w:38%"></i></article>
+          </section>
+        </div>
+      </section>
 
-          <div class="resolver-grid">
-            <div class="code-panel">
-              <div class="panel-title">Geographic resolver envelope</div>
-              <pre><code>/resolve/port?name=Mombasa
-→ {
-  "type": "port",
-  "id": "KEMBA",
-  "id_scheme": "UN-LOCODE",
-  "name": "Mombasa",
-  "parents": [{"type": "country", "id": "KEN"}],
-  "geometry": {"kind": "point", "coords": [39.67, -4.04]}
-}</code></pre>
-            </div>
-            <div class="code-panel">
-              <div class="panel-title">Temporal resolver envelope</div>
-              <pre><code>/resolve/period?expression=FY2023&country=ETH
-→ {
-  "type": "period",
-  "id": "FY2023-ETH",
-  "kind": "interval",
-  "start": "2023-07-08",
-  "end": "2024-07-07",
-  "calendar": "gregorian",
-  "semantics": "fiscal-year"
-}</code></pre>
-            </div>
-          </div>
-        </section>
+      <section class="page page-synthesize" data-page="synthesize">
+        <div class="synthesis-toolbar">
+          <div><b>10 insights</b><span>47 citations</span><span>23 sources</span><em>1 LOW flagged</em></div>
+          <div><button class="secondary-button" type="button">Copy as analyst memo</button><button class="pin-button" type="button">⚑ Pin to project workspace</button><button class="secondary-button" type="button">↗ Share with team</button></div>
+        </div>
 
-        <section class="section-block" id="reconciliation">
-          <div class="section-heading">
-            <p class="section-kicker">Role 6</p>
-            <h2>The reconciliation expert: surfacing disagreement</h2>
-            <p>
-              Reconciliation is called when sources publish the same indicator
-              with materially different values. TGIS does not silently pick a
-              winner; it surfaces both with provenance and explanation.
-            </p>
-          </div>
+        <div class="board">
+          <section class="board-column findings">
+            <h3>✣ Findings <span>4</span></h3>
+            <article class="insight" data-pin><span>01</span><p>The dedicated bus corridor alignment captures <b>3.2M residents</b> — but <b>71%</b> are already served by minibuses on the same corridor.</p><em>The decision is service quality, not access creation.</em><small>FROM <b>City accessibility map</b> <b>Corridor scorecard</b></small></article>
+            <article class="insight" data-pin><span>02</span><p>Eastlands → city centre median commute <b>72 min</b>, yet only <b>41%</b> of corridor residents reach formal employment in 30 min.</p><em>Time-poverty is the equity story.</em><small>FROM <b>Corridor scorecard</b> <b>Urban access callout</b></small></article>
+            <article class="insight" data-pin><span>03</span><p>The <b>340k</b> residents &gt; 30 min from a Level-4 health facility overlap almost exactly with the bottom income quintile.</p><em>Health access × income is the same map.</em><small>FROM <b>Equity overlay</b></small></article>
+            <article class="insight" data-pin><span>04</span><p>Transport eats <b>18%</b> of bottom-quintile income while corridor commute is <b>2.4×</b> the access target.</p><em>Both indicators converge unusually.</em><small>FROM <b>Household Budget Survey</b></small></article>
+          </section>
 
-          <div class="reconcile-card">
-            <div class="source-line">
-              <span>Police-reported road fatalities</span>
-              <b>Lower reported series</b>
-              <em>National collection method</em>
-            </div>
-            <div class="source-line contrast">
-              <span>WHO-modelled road fatalities</span>
-              <b>Higher modelled estimate</b>
-              <em>Under-count correction</em>
-            </div>
-            <p>
-              The answer becomes: reported trend shows one pattern; modelled
-              trend shows another; the confidence on whether roads are actually
-              safer is wider than either single series suggests.
-            </p>
-          </div>
-        </section>
+          <section class="board-column tensions">
+            <h3>ϟ Tensions <span>3</span></h3>
+            <article class="insight" data-pin><span>05</span><p>Minibuses already serve <b>71%</b> of the corridor. The dedicated corridor reorganises access — it does not create it.</p><em>Across corridor scorecard and GPS traces.</em><small>ACROSS <b>Corridor scorecard</b> <b>DigitalMatatus GPS</b></small></article>
+            <article class="insight" data-pin><span>06</span><p>Crashes cluster where minibus lanes terminate, not on the trunk.</p><em>Safety geometry and capacity geometry may shift hotspots.</em><small>ACROSS <b>Road safety records</b> <b>Street data</b></small></article>
+            <article class="insight low" data-pin><span>07</span><p>Cost estimate <b>$220-310M</b> sits <b>38%</b> above comparable bus corridor median.</p><em>The option matrix is structurally optimistic.</em><small>ACROSS <b>Investment comparison</b></small></article>
+          </section>
 
-        <section class="section-block" id="presenter">
-          <div class="section-heading">
-            <p class="section-kicker">Role 7</p>
-            <h2>The presenter: composing the answer</h2>
-            <p>
-              The presenter receives synthesised evidence and chooses the output
-              form: text, tables, maps, figures, and structured reconciliation logs.
-            </p>
-          </div>
-
-          <div class="output-grid">
-            <article><span>Text</span><p>Narrative findings with inline provenance and citations.</p></article>
-            <article><span>Tables</span><p>Ranked comparisons, aligned indicators, and source-level values.</p></article>
-            <article><span>Maps</span><p>Spatial answers where the map is the primary finding.</p></article>
-            <article><span>Figures</span><p>Trends, distributions, scorecards, and confidence bands.</p></article>
-            <article><span>Logs</span><p>Trace and reconciliation decisions for audit and review.</p></article>
-          </div>
-
-          <div class="closing-panel">
-            <h2>What starts concrete</h2>
-            <p>
-              The analyst view is the current live capability: full surface-both
-              detail and trace on demand. Policymaker and investor renderings can
-              vary downstream, but the evidence stays the same underneath.
-            </p>
-          </div>
-        </section>
-      </article>
+          <section class="board-column questions">
+            <h3>? Open questions <span>3</span></h3>
+            <article class="insight" data-pin><span>08</span><p><b>Behavioural:</b> will minibus users actually switch? No actual travel behaviour data exists for Nairobi.</p><small>FLAGGED IN <b>Discover · gaps</b></small></article>
+            <article class="insight" data-pin><span>09</span><p><b>Institutional:</b> city administration ↔ transport authority overlap is not in any open dataset.</p><small>FLAGGED IN <b>Discover · gaps</b></small></article>
+            <article class="insight" data-pin><span>10</span><p><b>Climate:</b> alignment under 2050 flood-projection has no model published for the eastern corridor.</p><small>FLAGGED IN <b>Discover · gaps</b></small></article>
+          </section>
+        </div>
+      </section>
     </main>
 
     <script src="script.js"></script>
