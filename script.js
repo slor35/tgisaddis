@@ -118,7 +118,7 @@ function initOsmMap() {
       scrollWheelZoom: false,
       tap: false,
       zoomControl: false,
-    }).setView([-1.2921, 36.8219], 12);
+    }).setView([8.9806, 38.7578], 12);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -127,12 +127,12 @@ function initOsmMap() {
 
     L.polyline(
       [
-        [-1.282, 36.807],
-        [-1.287, 36.823],
-        [-1.292, 36.842],
-        [-1.292, 36.858],
-        [-1.299, 36.879],
-        [-1.306, 36.895],
+        [9.0305, 38.7488],
+        [9.0105, 38.7536],
+        [8.9902, 38.7609],
+        [8.9658, 38.7618],
+        [8.9304, 38.7638],
+        [8.8854, 38.7804],
       ],
       {
         color: "#ee7442",

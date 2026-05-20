@@ -1,6 +1,6 @@
 # TGIS Addis Scenario Model
 
-A static, responsive simulation of the TGIS scenario workflow for Nairobi:
+A static, responsive simulation of the TGIS scenario workflow for Addis Ababa:
 
 - Discover: agent activity plus dataset inventory and gaps
 - Analyze: city accessibility map, corridor scorecard, and investment comparison
